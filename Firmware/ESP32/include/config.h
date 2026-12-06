@@ -1,31 +1,64 @@
 /*
+ * Copyright Marc Ketel
+ * SPDX-License-Identifier: Apache-2.0
+ */
 
-Copyright 2024-2026 Marc Ketel
-SPDX-License-Identifier: Apache-2.0
-
-*/
+#pragma once
 
 #include <Arduino.h>
 
-#ifndef config_h
-#define config_h
+#include <ConfigStore.h>
+#include <esp32/PreferencesStorage.h>
 
-// WiFi configuration.
-extern const char *ssid1;
-extern const char *password1;
+class AppConfig {
+public:
+    AppConfig();
 
-// Another WiFi configuration.
-extern const char *ssid2;
-extern const char *password2;
+    bool begin();
 
-// OTA configuration.
-extern const char *otapassword;
+    const char *hostname() const;
+    const char *ntpServer() const;
+    const char *otaPassword() const;
+    const char *mqttHost() const;
+    const char *mqttUser() const;
+    const char *mqttPass() const;
+    uint16_t mqttPort() const;
 
-// MQTT configuration.
-extern const char *mqtt_host;
-extern const char *mqtt_user;
-extern const char *mqtt_pass;
-extern const int mqtt_port;
+    size_t wifiNetworkCount() const;
+    const config::WifiNetwork &wifiNetwork(size_t index) const;
+    bool setWifiNetwork(size_t index, const char *ssid, const char *password);
+
+    bool setMqttHost(const char *value);
+    bool setMqttUser(const char *value);
+    bool setMqttPass(const char *value);
+    bool setMqttPort(uint16_t value);
+    bool setOtaPassword(const char *value);
+    bool setNtpServer(const char *value);
+
+    config::ConfigStore &store();
+
+private:
+    class Extension : public config::Extension {
+    public:
+        const char *name() const override;
+        bool load(config::Storage &storage) override;
+        bool save(config::Storage &storage) const override;
+        void clear() override;
+
+        char mqttHost[65] = MQTT_HOST;
+        char mqttUser[65] = MQTT_USER;
+        char mqttPass[65] = MQTT_PASS;
+        char otaPassword[65] = OTA_PASSWORD;
+        uint16_t port = MQTT_PORT;
+    };
+
+    config::esp32::PreferencesStorage mStorage;
+    config::ConfigStore mStore;
+    Extension mExtension;
+    char mDefaultHostname[33] = {};
+};
+
+extern AppConfig appConfig;
 
 #define M_INT   0
 #define M_RESET 5
@@ -35,5 +68,3 @@ extern const int mqtt_port;
 #define M_CS    12
 #define LCD_CS  14
 #define LCD_DC  4
-
-#endif

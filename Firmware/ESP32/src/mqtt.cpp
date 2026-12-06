@@ -25,7 +25,7 @@ float mqttReconnectTimerTime = 0;
 
 void connectToMqtt() {
     Serial.print(F("Attempting MQTT connection to "));
-    Serial.print(mqtt_host);
+    Serial.print(appConfig.mqttHost());
     Serial.println(F("..."));
 
     mqttClient.connect();
@@ -154,7 +154,7 @@ void MqttSetup() {
     mac.toLowerCase();
     baseTopic = "lcd/" + mac + "/";
     Serial.print(F("Setting MQTT server to "));
-    Serial.println(mqtt_host);
+    Serial.println(appConfig.mqttHost());
 
     mqttClient.onConnect(onMqttConnect);
     mqttClient.onDisconnect(onMqttDisconnect);
@@ -167,11 +167,11 @@ void MqttSetup() {
 
     static String clientid = "lcd-" + mac;
     mqttClient.setClientId(clientid.c_str());
-    mqttClient.setCredentials(mqtt_user, mqtt_pass);
+    mqttClient.setCredentials(appConfig.mqttUser(), appConfig.mqttPass());
     willTopic = baseTopic + String(F("state/current"));
     mqttClient.setWill(willTopic.c_str(), 0, true, "offline");
 
-    mqttClient.setServer(mqtt_host, 1883);
+    mqttClient.setServer(appConfig.mqttHost(), appConfig.mqttPort());
 }
 
 void MqttPublish(const char *topic, const char *value) {

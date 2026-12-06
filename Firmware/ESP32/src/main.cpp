@@ -21,6 +21,7 @@ SPDX-License-Identifier: Apache-2.0
 #include "../MCU/include/node_firmware.h"
 #include "../MCU/include/node_firmware_build_time.h"
 
+#include "SerialCliCommands.h"
 #include "config.h"
 #include "display.h"
 #include "main.h"
@@ -29,6 +30,11 @@ SPDX-License-Identifier: Apache-2.0
 
 Ticker tickerReadSystemInformation;
 Ticker tickerNodeDoSomething;
+
+static cli::SerialCli serialCli([](const char *data, size_t len) {
+    Serial.write(data, len);
+},
+                                "WiFi-2-OIP-UI - Serial Commands");
 
 #define SPI_MODE_NETWORK 0
 #define SPI_MODE_ISP     1
@@ -218,7 +224,12 @@ void setup() {
 
     Serial.println(F("Booting"));
 
-    configTime(0, 0, NTP_SERVER);
+    if (!appConfig.begin()) {
+        Serial.println(F("ConfigStore initialization failed."));
+    }
+    registerSerialCliCommands(serialCli);
+
+    configTime(0, 0, appConfig.ntpServer());
 
     digitalWrite(M_RESET, HIGH);
     pinMode(M_RESET, OUTPUT);
@@ -248,6 +259,9 @@ void setup() {
  * if the connection is lost.
  */
 void loop() {
+    while (Serial.available()) {
+        serialCli.feed(static_cast<char>(Serial.read()));
+    }
     DisplayLoop();
     MqttLoop();
     WiFicLoop();

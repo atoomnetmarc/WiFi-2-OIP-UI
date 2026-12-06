@@ -14,7 +14,7 @@ void OTASetup(void) {
     ArduinoOTA.setPort(3232);
 
     ArduinoOTA.setHostname(hostname.c_str());
-    ArduinoOTA.setPassword(otapassword);
+    ArduinoOTA.setPassword(appConfig.otaPassword());
 
     ArduinoOTA
         .onStart([]() {

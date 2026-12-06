@@ -72,10 +72,10 @@ void WiFiEvent(WiFiEvent_t event) {
 void WifiBeginNext() {
     static uint8_t ssidCounter = 0;
 
-    if (ssidCounter == 0) {
-        WiFi.begin(ssid1, password1);
-    } else {
-        WiFi.begin(ssid2, password2);
+    if (appConfig.wifiNetworkCount() > 0) {
+        const uint8_t index = ssidCounter < appConfig.wifiNetworkCount() ? ssidCounter : 0;
+        const config::WifiNetwork &network = appConfig.wifiNetwork(index);
+        WiFi.begin(network.ssid, network.pass);
     }
 
     ssidCounter++;
@@ -93,22 +93,15 @@ void WifiCheckConnection() {
 }
 
 void WificSetup() {
-    String mac = WiFi.macAddress();
-    mac.replace(F(":"), F(""));
-    mac.toLowerCase();
-    hostname = "lcd-" + mac;
+    hostname = appConfig.hostname();
     WiFi.setHostname(hostname.c_str());
     WiFi.useStaticBuffers(true);
     WiFi.setSleep(wifi_ps_type_t::WIFI_PS_NONE);
     WiFi.mode(wifi_mode_t::WIFI_STA);
 
-    Serial.println("WiFi settings 1:");
-    Serial.println(ssid1);
-    Serial.println(password1);
-
-    Serial.println("WiFi settings 2:");
-    Serial.println(ssid2);
-    Serial.println(password2);
+    for (size_t i = 0; i < appConfig.wifiNetworkCount(); ++i) {
+        Serial.printf("WiFi settings %zu: %s\r\n", i + 1, appConfig.wifiNetwork(i).ssid);
+    }
 
     WifiBeginNext();
 
