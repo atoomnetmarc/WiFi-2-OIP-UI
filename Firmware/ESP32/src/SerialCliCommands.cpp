@@ -87,7 +87,7 @@ namespace {
 
     void cmdOta(cli::SerialCli &cli, int argc, char **argv) {
         if (argc == 1) {
-            cli.writef("OTA PASSWORD: %s\r\n", appConfig.otaPassword());
+            cli.writef("OTA PASSWORD: %s\r\n", appConfig.otaPassword()[0] != '\0' ? "set" : "(unset)");
             return;
         }
 
