@@ -31,7 +31,7 @@ You need 2cm of red wire to connect TP203.
 
 The ESP32-S2 normally comes with 2 pieces of 2x08 2.54mm pin headers. Discard them and order 4 pieces of 1x08 2.54mm pp low profile (7.5mm) pin headers.
 
-J201 Phoenix contact 1803277+1851999 can also be 1803277+1803578.
+J2 Phoenix contact 1803277+1851999 can also be 1803277+1803578.
 
 # Soldering and assembly instructions
 

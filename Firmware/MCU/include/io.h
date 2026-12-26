@@ -47,7 +47,7 @@ extern uint8_t ledColumnCounter;
 extern uint8_t ledPWMCounter;
 
 /**
- * Set to 0 to pulse LOW for 1ms and reset the LCD.
+ * Set to 0 to pulse LOW for 1 timer interrupt period (0.1ms) and reset the LCD.
  */
 extern uint8_t lcdReset;
 

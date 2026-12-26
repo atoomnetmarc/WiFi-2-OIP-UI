@@ -28,7 +28,7 @@ uint16_t EEMEM dummy = 0xABCD;
 
 volatile MessageSystemInformation_u systemInfo = {};
 
-// Define buffer size as header + largest message.
+// Define buffer size as instruction byte + header + largest message.
 #define BUFFER_SIZE 1 + sizeof(MessageHeader_u) + sizeof(MessageLeds_u)
 
 volatile uint8_t spiSlaveReceiveBuffer[BUFFER_SIZE];
@@ -38,7 +38,7 @@ volatile uint8_t *spiSlaveTransmitData;
 volatile uint8_t spiSlaveTransmitLength = 0;
 
 void SPI_init_slave() {
-    // Enable Pin Change Interrupt on falling edge of SS (PB2)
+    // Enable Pin Change Interrupt on both edges of SS (PB2)
     PCICR |= _BV(PCIE0);   // Enable Pin Change Interrupt 0
     PCMSK0 |= _BV(PCINT2); // Enable interrupt on PB2 (SS)
 

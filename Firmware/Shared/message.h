@@ -13,7 +13,7 @@ SPDX-License-Identifier: Apache-2.0
 /**
  * Header with basic data about the message.
  *
- * After the header come messageLength bytes of data.
+ * After the header come length bytes of data.
  */
 typedef struct __attribute__((packed)) {
     uint8_t id; // ID of the message that follows this header.
@@ -38,7 +38,7 @@ typedef union {
 } MessageSystemInformation_u;
 
 /**
- * Set the state of all 41 LEDs
+ * Set the state of all 40 LEDs and the LCD backlight
  */
 #define MESSAGE_ID_LEDS 1
 
@@ -73,7 +73,7 @@ typedef union {
 } MessageLeds_u;
 
 /**
- * Toggle LCD reset
+ * Reset the LCD
  */
 #define MESSAGE_ID_LCD_RESET 2
 // This message has no payload.

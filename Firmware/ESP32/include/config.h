@@ -60,7 +60,7 @@ private:
 
 extern AppConfig appConfig;
 
-#define M_INT   0
+#define M_INT   1
 #define M_RESET 5
 #define M_SCK   7
 #define M_MOSI  11

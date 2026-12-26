@@ -34,7 +34,7 @@ namespace {
             return;
         }
 
-        if (argc == 4 && std::strcmp(argv[1], "set") == 0) {
+        if (argc == 5 && std::strcmp(argv[1], "set") == 0) {
             const long index = std::strtol(argv[2], nullptr, 10);
             if (index < 0 || index > 1) {
                 cli.write("ERROR: index must be 0 or 1\r\n");

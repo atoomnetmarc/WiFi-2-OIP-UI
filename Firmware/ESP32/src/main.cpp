@@ -205,8 +205,8 @@ void NodeDoSomething() {
 /**
  * @brief Arduino setup function.
  *
- * Runs once at the start of the program. It initializes the display,
- * connects to WiFi, initializes the MQTT client, and subscribes to relevant topics.
+ * Runs once at the start of the program. It loads the configuration, starts the
+ * tickers that talk to the node, and initializes WiFi, the MQTT client and the display.
  */
 void setup() {
     pinMode(LED_BUILTIN, OUTPUT);
@@ -233,7 +233,7 @@ void setup() {
 
     digitalWrite(M_RESET, HIGH);
     pinMode(M_RESET, OUTPUT);
-    pinMode(M_INT, PULLUP);
+    pinMode(M_INT, INPUT_PULLUP);
     pinMode(M_CS, OUTPUT);
     digitalWrite(M_CS, HIGH);
 
@@ -255,8 +255,8 @@ void setup() {
 /**
  * @brief Arduino loop function.
  *
- * Runs repeatedly. It updates the MQTT client and reconnects
- * if the connection is lost.
+ * Runs repeatedly. It passes serial input to the CLI, draws the display when
+ * requested, and handles OTA updates.
  */
 void loop() {
     while (Serial.available()) {

@@ -127,7 +127,17 @@ void onMqttMessage(char *topic, char *payload, AsyncMqttClientMessageProperties 
 
     if (String(topic) == String(baseTopic + F("bitmap"))) {
         Serial.println(F("We got send a bitmap."));
-        DrawBitmap((uint8_t *)payload);
+        static uint8_t bitmap[128 * 64 / 8];
+        if (total != sizeof(bitmap)) {
+            Serial.println(F("Bitmap ignored. It must be 1024 bytes."));
+            return;
+        }
+
+        // A large message can arrive in several parts.
+        memcpy(bitmap + index, payload, len);
+        if (index + len == total) {
+            DrawBitmap(bitmap);
+        }
     }
 }
 
