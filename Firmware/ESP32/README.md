@@ -12,7 +12,7 @@ It subscribes to these topics, where `<mac>` is the WiFi MAC address in lowercas
 1.  Copy `local_env-example.ini` to `local_env.ini`.
 2.  Edit `local_env.ini` and fill in your WiFi credentials, MQTT configuration, NTP server and OTA password.
 
-The firmware stores these values in flash at the first boot. After that, the stored values take precedence over the values in `local_env.ini`. To store the values of newly flashed firmware, send `factoryreset confirm` over serial (115200 baud). This erases the whole stored configuration and reboots. You can also change the hostname, WiFi, MQTT, NTP and OTA settings with serial commands. Send `help` for a list.
+The firmware stores these values in flash at the first boot. After that, the stored values take precedence over the values in `local_env.ini`. To store the values of newly flashed firmware, send `factoryreset confirm` over serial (115200 baud). This erases the whole stored configuration and reboots. You can also change the hostname, WiFi, MQTT, NTP and OTA settings with serial commands. Send `help` for a list. Put double quotes around a value with spaces, for example `wifi set 0 "My network" "my password"`.
 
 ## Build
 

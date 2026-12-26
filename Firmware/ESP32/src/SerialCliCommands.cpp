@@ -45,7 +45,7 @@ namespace {
             return;
         }
 
-        cli.write("usage: wifi | wifi set <0|1> <ssid> <pass>\r\n");
+        cli.write("usage: wifi | wifi set <0|1> <ssid> <pass>. Put double quotes around a value with spaces.\r\n");
     }
 
     void cmdMqtt(cli::SerialCli &cli, int argc, char **argv) {
