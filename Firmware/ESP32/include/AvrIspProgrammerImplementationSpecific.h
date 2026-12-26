@@ -13,7 +13,7 @@ SPDX-License-Identifier: Apache-2.0
 #define AvrIspProgrammerImplementationSpecific_H
 
 /**
- * Initializes all the ISP I/O pins.
+ * Initialize all the ISP I/O pins.
  */
 inline void AvrIspProgrammerIoInit(void) {
     pinMode(M_RESET, OUTPUT);
@@ -72,7 +72,7 @@ inline uint8_t AvrIspProgrammerIoMiso(void) {
 }
 
 /**
- * Delay certain amount of micro seconds.
+ * Delay for a number of microseconds.
  */
 inline void AvrIspProgrammerDelayUs(double us) {
     delayMicroseconds(us);

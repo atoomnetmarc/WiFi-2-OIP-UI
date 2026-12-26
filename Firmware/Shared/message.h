@@ -11,12 +11,12 @@ SPDX-License-Identifier: Apache-2.0
 #include <stdint.h>
 
 /**
- * Header that contains basic data about the message being sent.
+ * Header with basic data about the message.
  *
- * After the header expect messageLength bytes of data.
+ * After the header come messageLength bytes of data.
  */
 typedef struct __attribute__((packed)) {
-    uint8_t id; // Message beeing send after this header.
+    uint8_t id; // ID of the message that follows this header.
     uint8_t length;
 } MessageHeader_t;
 
@@ -38,7 +38,7 @@ typedef union {
 } MessageSystemInformation_u;
 
 /**
- * Set LED state of all 41 LEDs
+ * Set the state of all 41 LEDs
  */
 #define MESSAGE_ID_LEDS 1
 

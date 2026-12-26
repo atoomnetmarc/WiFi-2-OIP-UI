@@ -57,7 +57,7 @@ ISR(SPI_STC_vect) {
     // Save incoming data first.
     uint8_t receivedData = SPDR;
 
-    // If this is the first byte since SS went low, then this is the instruction byte.
+    // The first byte after SS goes low is the instruction byte.
     if (spiSlaveReceiveBufferPointer == 0) {
         if (receivedData == INSTRUCTION_SYSTEMINFO_READ) {
             spiSlaveTransmitData = systemInfo.array;
@@ -65,7 +65,7 @@ ISR(SPI_STC_vect) {
         }
     }
 
-    // Are we expected to send something?
+    // Send data if there is any left to send.
     if (spiSlaveTransmitLength > 0) {
         SPDR = *spiSlaveTransmitData;
 
@@ -116,7 +116,7 @@ void loop(void) {
     if (event & EV_TIMER_1MS) {
         event &= ~EV_TIMER_1MS;
 
-        // Calculate new PWM target values of LEDS for the faster effects.
+        // Calculate new PWM target values of the LEDs for the faster effects.
         static uint16_t updatePWMValuesCounterFast = 0;
         updatePWMValuesCounterFast++;
         if (updatePWMValuesCounterFast == 500 / LED_PWM_MAX) {
@@ -143,7 +143,7 @@ void loop(void) {
             }
         }
 
-        // Calculate new PWM target values of LEDS for the slower effects.
+        // Calculate new PWM target values of the LEDs for the slower effects.
         static uint16_t updatePWMValuesCounterSlow = 0;
         updatePWMValuesCounterSlow++;
         if (updatePWMValuesCounterSlow == 5000 / LED_PWM_MAX) {

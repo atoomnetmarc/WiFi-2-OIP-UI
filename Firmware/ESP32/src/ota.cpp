@@ -25,7 +25,7 @@ void OTASetup(void) {
                 type = "filesystem";
             }
 
-            // NOTE: if updating SPIFFS this would be the place to unmount SPIFFS using SPIFFS.end()
+            // NOTE: for a SPIFFS update, unmount SPIFFS here with SPIFFS.end()
             Serial.println("Start updating " + type);
         })
         .onEnd([]() { Serial.println("\nEnd"); })

@@ -29,16 +29,16 @@ SPDX-License-Identifier: Apache-2.0
 #define DEBUG_PIN_PORT PORTD
 
 /**
- * Assign some ledState enum value.
+ * State of each LED. Assign a ledState enum value.
  *
- * First 20 is red.
- * Second 20 is green.
- * Last one is LCD backlight.
+ * The first 20 are red.
+ * The next 20 are green.
+ * The last one is the LCD backlight.
  */
 extern uint8_t leds[41];
 
 /**
- * The current leds PWM value;
+ * The current PWM value of each LED.
  */
 extern volatile uint8_t ledsPWM[41];
 #define LED_PWM_MAX 100

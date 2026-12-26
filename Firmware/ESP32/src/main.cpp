@@ -60,7 +60,7 @@ void ReadSystemInformation() {
     Serial.print(F("Node firmware build time: "));
     Serial.println(si.messageSystemInformationData.buildTime);
 
-    // Must the node be flashed?
+    // Flash the node if its firmware differs from the embedded firmware.
     if (si.messageSystemInformationData.buildTime != NODE_FIRMWARE_BUILD_TIME) {
         Serial.println(F("Node should be programmed, buildTime of firmware is different."));
         spiMode = SPI_MODE_ISP;
@@ -142,7 +142,7 @@ uint8_t programNode() {
                 i == sizeof(node_flash) - 1) {
                 AvrIspProgrammerWriteMemoryPage(j);
                 pageByteCounter = 0;
-                j = i + 1; // Save start address of flash to program page for later.
+                j = i + 1; // Save the start address of the next flash page.
             }
         }
     } else {
@@ -205,7 +205,7 @@ void NodeDoSomething() {
 /**
  * @brief Arduino setup function.
  *
- * This function is called once at the beginning of the program. It initializes the display,
+ * Runs once at the start of the program. It initializes the display,
  * connects to WiFi, initializes the MQTT client, and subscribes to relevant topics.
  */
 void setup() {
@@ -255,7 +255,7 @@ void setup() {
 /**
  * @brief Arduino loop function.
  *
- * This function is called repeatedly in a loop. It updates the MQTT client and reconnects
+ * Runs repeatedly. It updates the MQTT client and reconnects
  * if the connection is lost.
  */
 void loop() {
