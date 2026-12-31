@@ -242,8 +242,8 @@ void setup() {
     tickerReadSystemInformation.attach_ms(100, ReadSystemInformation);
     tickerNodeDoSomething.attach_ms(1000, NodeDoSomething);
 
+    MqttSetup(); // Before WiFi, because a WiFi connection starts the MQTT connection.
     WificSetup();
-    MqttSetup();
     DisplaySetup();
     RequestDrawDisplay();
 

@@ -103,9 +103,10 @@ void WificSetup() {
         Serial.printf("WiFi settings %zu: %s\r\n", i + 1, appConfig.wifiNetwork(i).ssid);
     }
 
-    WifiBeginNext();
-
+    // Before the connection starts, so that no event is missed.
     WiFi.onEvent(WiFiEvent);
+
+    WifiBeginNext();
 
     tickerWifiCheckConnection.attach_ms(10000, WifiCheckConnection);
 }
