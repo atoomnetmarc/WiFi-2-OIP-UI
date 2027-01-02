@@ -2,6 +2,8 @@
 
 This demo runs the ESP32-S2 firmware on an emulated chip in the browser. The page shows the display board with the live LCD and LEDs, the MQTT messages and the serial console. The visitor sends text, an example picture or their own picture to the display. The visitor installs nothing.
 
+`www/demo.css` gives the page the look of [DevicePortal](https://github.com/atoomnetmarc/DevicePortal).
+
 # Build and run
 
 You need PlatformIO and curl. Python 3 serves the site.
